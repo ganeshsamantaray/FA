@@ -1,0 +1,495 @@
+================================================================================
+COURSE: FORECASTING FOR BUSINESS (MBA250332)
+SEMESTER III | 5-MARK EXAM ANSWERS FOR ALL UNITS
+================================================================================
+
+--------------------------------------------------------------------------------
+UNIT 1: INTRODUCTION TO TIME SERIES FORECASTING
+--------------------------------------------------------------------------------
+
+1. Types of Forecasts (Short-term, Medium-term, Long-term; Macro vs. Micro;
+   Qualitative vs. Quantitative; Point vs. Interval)
+--------------------------------------------------------------------------------
+Answer:
+Forecasting can be classified based on time horizon, scope, methodology, and 
+nature of the output:
+
+a) Based on Time Horizon:
+   - Short-term Forecasts: Cover a period of up to 3 months (occasionally up to 
+     1 year). Used for daily operations, inventory control, scheduling, and 
+     staffing.
+   - Medium-term Forecasts: Cover 3 months to 2 years. Used for sales planning, 
+     production planning, budgeting, and cash flow management.
+   - Long-term Forecasts: Cover 2 years or more. Used for strategic planning, 
+     new product launches, capital expenditure, and facility expansion.
+
+b) Macro vs. Micro Forecasts:
+   - Macro Forecasts: Focus on broad economic or industry-wide indicators such 
+     as GDP growth, inflation rates, unemployment, and overall market demand.
+   - Micro Forecasts: Focus on specific, firm-level metrics such as the sales 
+     of a particular SKU, branch-level footfall, or a single department's 
+     budget.
+
+c) Qualitative vs. Quantitative Forecasts:
+   - Qualitative Forecasts: Rely on expert judgment, intuition, and market 
+     research. Used when historical data is scarce or for new products.
+   - Quantitative Forecasts: Use historical numerical data and mathematical or 
+     statistical models (e.g., Moving Averages, Regression, ARIMA) to predict 
+     future values.
+
+d) Point vs. Interval Forecasts:
+   - Point Forecast: Provides a single numerical estimate for a future period 
+     (e.g., "Next month's sales will be 5,000 units").
+   - Interval Forecast: Provides a range within which the actual value is 
+     expected to fall with a specified probability or confidence level (e.g., 
+     "95% confident sales will be between 4,500 and 5,500 units").
+
+
+2. Qualitative Forecasting: Delphi Method
+--------------------------------------------------------------------------------
+Answer:
+The Delphi Method is a structured, iterative qualitative forecasting technique 
+that relies on a panel of anonymous experts to reach a consensus on future 
+events or trends.
+
+Key Process Steps:
+1. Panel Selection: A facilitator selects a group of knowledgeable experts from 
+   diverse backgrounds.
+2. Round 1 Questionnaire: Experts are sent a questionnaire to provide their 
+   independent forecasts and reasoning anonymously.
+3. Aggregation & Feedback: The facilitator summarizes the responses (often 
+   using median and interquartile ranges) while keeping identities hidden.
+4. Iterative Rounds: Experts review the group summary and revise their 
+   estimates if desired. This repeats for 2–4 rounds until consensus is reached.
+
+Advantages:
+- Eliminates "groupthink" and dominance by loud or senior personalities.
+- Encourages honest, independent thinking.
+
+Limitations:
+- Time-consuming and depends heavily on the quality of the expert panel.
+- Example: Forecasting the long-term adoption rate of autonomous vehicles or 
+  emerging healthcare technologies.
+
+
+3. Qualitative Forecasting: Historical Analogy Method
+--------------------------------------------------------------------------------
+Answer:
+Historical Analogy is a qualitative forecasting method that predicts the 
+future demand or lifecycle of a new product or situation by comparing it to a 
+similar product or event from the past.
+
+How it Works:
+- Forecasters identify an existing or past product with comparable target 
+  demographics, price points, technology, or market conditions.
+- The historical sales curve, adoption rate, and lifecycle pattern of the 
+  analogous product are mapped and adjusted to forecast the new product.
+
+Advantages:
+- Simple, cost-effective, and quick to implement when the new product lacks 
+  its own historical data.
+- Grounded in real-world market behavior rather than pure guesswork.
+
+Limitations:
+- Market conditions, consumer preferences, and competition change over time; an 
+  exact historical match rarely exists.
+- Poor choice of analogy leads to severe forecasting errors.
+- Example: Using the historical adoption curve of smartphones to forecast the 
+  adoption of smartwatches or VR headsets.
+
+
+4. Qualitative Forecasting: Scenario Analysis
+--------------------------------------------------------------------------------
+Answer:
+Scenario Analysis (or Scenario Building) is a qualitative forecasting approach 
+that develops multiple plausible, internally consistent narratives of how the 
+future might unfold under different environmental conditions.
+
+Key Components:
+- Typically, organizations build three main scenarios:
+  1. Best-Case (Optimistic): Favorable economic, regulatory, and market shifts.
+  2. Base-Case (Most Likely): Continuation of current trends and assumptions.
+  3. Worst-Case (Pessimistic): Economic downturns, supply disruptions, or 
+     stronger competition.
+- For each scenario, management estimates demand, revenue, and operational risk.
+
+Advantages:
+- Helps businesses prepare contingency plans for high uncertainty.
+- Broadens strategic thinking beyond a single point estimate.
+
+Limitations:
+- Subjective in nature and does not assign exact statistical probabilities to 
+  each outcome.
+- Example: An airline forecasting ticket demand under different crude oil price 
+  and macroeconomic scenarios.
+
+
+5. Qualitative Forecasting: Judgemental Adjustment
+--------------------------------------------------------------------------------
+Answer:
+Judgemental Adjustment is the process of modifying a statistically generated 
+quantitative forecast using human expertise, domain knowledge, and contextual 
+information.
+
+When it is Used:
+- Statistical models rely only on historical data and cannot automatically 
+  account for upcoming one-time events (e.g., sudden competitor closures, 
+  flash promotions, regulatory bans, strikes, or extreme weather).
+- Managers take the baseline quantitative forecast and adjust it upward or 
+  downward based on these known external factors.
+
+Advantages:
+- Combines the objectivity of statistical models with human contextual awareness.
+- Improves forecast accuracy during structural breaks or unusual events.
+
+Limitations:
+- Prone to cognitive biases such as optimism bias, anchoring, or overreacting 
+  to recent random fluctuations.
+- Should be documented and tracked to verify whether adjustments actually 
+  improve forecast accuracy.
+
+
+6. Components of Time Series & Autocorrelation Function (ACF)
+--------------------------------------------------------------------------------
+Answer:
+A time series is a sequence of data points collected over successive time 
+intervals. It consists of four main components:
+
+1. Trend ($T$): The long-term upward or downward movement in the data over an 
+   extended period (e.g., rising e-commerce sales over a decade).
+2. Seasonality ($S$): Regular, predictable patterns that repeat at fixed 
+   calendar intervals, such as daily, monthly, or quarterly (e.g., AC sales 
+   peaking every summer).
+3. Cyclical ($C$): Long-term wave-like fluctuations around the trend lasting 
+   more than a year, typically tied to business or economic cycles (e.g., 
+   recessions and booms).
+4. Irregular/Error ($E$): Unpredictable, random residual variations caused by 
+   unforeseen events (e.g., natural disasters, sudden strikes).
+
+Autocorrelation Function (ACF):
+- ACF measures the linear correlation between a time series observation ($Y_t$) 
+  and its own lagged values ($Y_{t-k}$) across different lags $k$.
+- Identifying Trend: If a time series has a trend, the ACF values start high at 
+  lag 1 and decay very slowly toward zero as the lag increases.
+- Identifying Seasonality: If a time series has seasonality, the ACF plot shows 
+  distinct, recurring spikes at multiples of the seasonal lag (e.g., lags 4, 8, 
+  12 for quarterly data; lags 12, 24 for monthly data).
+
+
+7. Forecasting Errors (MAD, MSE, MAPE, MPE)
+--------------------------------------------------------------------------------
+Answer:
+Forecasting accuracy is evaluated by comparing actual values ($Y_t$) with 
+forecasted values ($\hat{Y}_t$). The error is $e_t = Y_t - \hat{Y}_t$.
+
+1. Mean Absolute Deviation (MAD):
+   - Formula: $MAD = \frac{1}{n} \sum |e_t|$
+   - Measures the average magnitude of errors in the same units as the data, 
+     ignoring direction (positive or negative).
+
+2. Mean Squared Error (MSE):
+   - Formula: $MSE = \frac{1}{n} \sum e_t^2$
+   - Squares the errors before averaging, which heavily penalizes large 
+     forecast errors.
+
+3. Mean Absolute Percentage Error (MAPE):
+   - Formula: $MAPE = \frac{1}{n} \sum \left| \frac{e_t}{Y_t} \right| \times 100$
+   - Expresses error as a percentage of actual values. It is scale-independent, 
+     making it ideal for comparing accuracy across different series.
+
+4. Mean Percentage Error (MPE):
+   - Formula: $MPE = \frac{1}{n} \sum \left( \frac{e_t}{Y_t} \right) \times 100$
+   - Retains the sign of the error to measure forecast bias. A positive MPE 
+     indicates consistent under-forecasting; a negative MPE indicates 
+     over-forecasting.
+
+
+8. Error Analysis (Randomness, Autocorrelation, Ljung-Box, Homoscedasticity,
+   Shapiro-Wilk Test)
+--------------------------------------------------------------------------------
+Answer:
+A good forecasting model should extract all systematic patterns from the data, 
+leaving behind residuals (errors) that behave like "white noise."
+
+1. Randomness & Autocorrelation:
+   - Errors should be independent and randomly scattered around zero. If 
+     errors are autocorrelated, it means predictable information still remains 
+     in the residuals and the model is misspecified.
+
+2. Ljung-Box Test:
+   - A statistical test used to check whether any group of autocorrelations of 
+     a time series' residuals are significantly different from zero.
+   - Null Hypothesis ($H_0$): Residuals are independently distributed (no 
+     autocorrelation). A p-value > 0.05 indicates a good, well-fitted model.
+
+3. Homoscedasticity:
+   - Refers to constant variance of the error terms over time. If the variance 
+     changes (heteroscedasticity), prediction intervals become unreliable.
+
+4. Shapiro-Wilk Test:
+   - Tests whether the residuals follow a Normal Distribution.
+   - Null Hypothesis ($H_0$): Residuals are normally distributed.
+   - Impact on Forecasts: Normality is crucial for computing accurate prediction 
+     intervals (confidence bounds) and performing valid hypothesis tests. If 
+     residuals are non-normal, interval forecasts may be too wide or too narrow.
+
+
+--------------------------------------------------------------------------------
+UNIT 2: STATIONARY MODELS
+--------------------------------------------------------------------------------
+
+9. Moving Average Methods (Simple, Weighted, and Double Moving Average)
+--------------------------------------------------------------------------------
+Answer:
+Moving average methods smooth out short-term random fluctuations in a stationary 
+time series to estimate the underlying level.
+
+1. Simple Moving Average (SMA):
+   - Assigns equal weight to the most recent $k$ observations.
+   - Formula: $F_{t+1} = \frac{Y_t + Y_{t-1} + \dots + Y_{t-k+1}}{k}$
+   - Best for stationary data without trend or seasonality. Larger $k$ creates 
+     more smoothing but reacts slower to changes.
+
+2. Weighted Moving Average (WMA):
+   - Assigns unequal weights to recent observations, typically giving higher 
+     weights to the most recent data points (sum of weights = 1).
+   - Formula: $F_{t+1} = w_1 Y_t + w_2 Y_{t-1} + \dots + w_k Y_{t-k+1}$
+   - More responsive to recent shifts in demand than SMA.
+
+3. Double Moving Average (DMA):
+   - Involves taking a moving average of a moving average.
+   - Used when a time series exhibits a linear trend, as SMA lags behind a 
+     trending series. DMA corrects this lag by estimating both the level and 
+     the trend slope.
+
+
+10. Simple Exponential Smoothing (SES)
+--------------------------------------------------------------------------------
+Answer:
+Simple Exponential Smoothing (SES) is a forecasting method for stationary time 
+series (no trend, no seasonality) that assigns exponentially decreasing weights 
+to older observations.
+
+Formula:
+$F_{t+1} = \alpha Y_t + (1 - \alpha) F_t$
+Or in error-adjustment form: $F_{t+1} = F_t + \alpha (Y_t - F_t)$
+
+Where:
+- $F_{t+1}$ = Forecast for the next period
+- $Y_t$ = Actual value in the current period
+- $F_t$ = Forecast for the current period
+- $\alpha$ = Smoothing constant ($0 < \alpha < 1$)
+
+Role of Alpha ($\alpha$):
+- High $\alpha$ (close to 1): Puts heavy weight on recent actual demand; reacts 
+  quickly to changes but is sensitive to random noise.
+- Low $\alpha$ (close to 0): Puts more weight on past forecasts; produces a 
+  very smooth forecast that changes slowly.
+
+Advantages:
+- Requires minimal data storage (only the last actual and last forecast).
+- Optimal $\alpha$ is typically found in Excel Solver by minimizing MSE or MAPE.
+
+
+--------------------------------------------------------------------------------
+UNIT 3: MODELS WITH TREND
+--------------------------------------------------------------------------------
+
+11. Holt's Linear Trend Method (Double Exponential Smoothing)
+--------------------------------------------------------------------------------
+Answer:
+Holt's Method extends Simple Exponential Smoothing to forecast time series 
+data that contains a linear trend (but no seasonality). It uses two separate 
+smoothing equations—one for the Level ($L_t$) and one for the Trend ($T_t$)—and 
+two smoothing constants ($\alpha$ and $\beta$).
+
+Equations:
+1. Level Equation:
+   $L_t = \alpha Y_t + (1 - \alpha)(L_{t-1} + T_{t-1})$
+2. Trend Equation:
+   $T_t = \beta (L_t - L_{t-1}) + (1 - \beta) T_{t-1}$
+3. Forecast Equation ($h$ periods ahead):
+   $F_{t+h} = L_t + h \cdot T_t$
+
+Where $\alpha$ ($0 < \alpha < 1$) smooths the level and $\beta$ ($0 < \beta < 1$) 
+smooths the trend. Both parameters are optimized (e.g., via Excel Solver) to 
+minimize forecast error (MSE/RMSE). Holt's method accurately tracks data with 
+changing upward or downward slopes.
+
+
+12. Simple Linear Regression for Forecasting
+--------------------------------------------------------------------------------
+Answer:
+Simple Linear Regression models the relationship between a dependent variable 
+($Y$, such as sales) and a single independent variable ($X$, such as time $t$ 
+or advertising spend) using a straight line.
+
+Equation:
+$Y_t = a + b X_t + \epsilon_t$
+
+Where:
+- $Y_t$ = Predicted value of the dependent variable
+- $a$ = Intercept (value of $Y$ when $X = 0$)
+- $b$ = Slope (average change in $Y$ for a one-unit increase in $X$)
+- $\epsilon_t$ = Random error term
+
+In time series forecasting, $X_t$ is simply the time index ($t = 1, 2, 3, \dots$). 
+The parameters $a$ and $b$ are estimated using the Ordinary Least Squares (OLS) 
+method, which minimizes the sum of squared residuals.
+
+Evaluation:
+- Evaluated using $R^2$ (coefficient of determination), which shows the 
+  percentage of variation in $Y$ explained by $X$, along with p-values for 
+  statistical significance.
+
+
+--------------------------------------------------------------------------------
+UNIT 4: MODELS WITH TREND AND SEASONALITY
+--------------------------------------------------------------------------------
+
+13. Decomposition Methods (Additive and Multiplicative)
+--------------------------------------------------------------------------------
+Answer:
+Time series decomposition breaks a series down into its underlying components: 
+Trend ($T$), Seasonality ($S$), and Irregular/Error ($E$) (with Cyclical often 
+merged into Trend).
+
+1. Additive Decomposition:
+   - Formula: $Y_t = T_t + S_t + E_t$
+   - Used when the magnitude of the seasonal fluctuations remains relatively 
+     constant regardless of the level of the trend.
+   - Seasonal indices are expressed in absolute units (e.g., +200 units in Q4).
+
+2. Multiplicative Decomposition:
+   - Formula: $Y_t = T_t \times S_t \times E_t$
+   - Used when the magnitude of seasonal fluctuations grows or shrinks 
+     proportionally with the level of the trend.
+   - Seasonal indices are expressed as ratios or percentages (e.g., 1.25 means 
+     25% above the trend line).
+
+General Steps:
+1. Compute Centered Moving Average (CMA) to isolate the Trend ($T$).
+2. Detrend the series to isolate seasonal + irregular components.
+3. Average the detrended values for each season to find Seasonal Indices ($S$).
+4. Deseasonalize the data, project the trend forward, and reapply seasonality.
+
+
+14. Holt-Winters Method (Additive and Multiplicative)
+--------------------------------------------------------------------------------
+Answer:
+The Holt-Winters Method (Triple Exponential Smoothing) is used for time series 
+exhibiting both trend and seasonality. It uses three equations—Level ($L_t$), 
+Trend ($T_t$), and Seasonality ($S_t$)—with three smoothing constants: 
+$\alpha$, $\beta$, and $\gamma$.
+
+1. Holt-Winters Additive Method (constant seasonal swings):
+   - Level: $L_t = \alpha (Y_t - S_{t-m}) + (1 - \alpha)(L_{t-1} + T_{t-1})$
+   - Trend: $T_t = \beta (L_t - L_{t-1}) + (1 - \beta) T_{t-1}$
+   - Seasonality: $S_t = \gamma (Y_t - L_t) + (1 - \gamma) S_{t-m}$
+   - Forecast: $F_{t+h} = L_t + h \cdot T_t + S_{t+h-m}$
+
+2. Holt-Winters Multiplicative Method (proportional seasonal swings):
+   - Level: $L_t = \alpha \left(\frac{Y_t}{S_{t-m}}\right) + (1 - \alpha)(L_{t-1} + T_{t-1})$
+   - Trend: $T_t = \beta (L_t - L_{t-1}) + (1 - \beta) T_{t-1}$
+   - Seasonality: $S_t = \gamma \left(\frac{Y_t}{L_t}\right) + (1 - \gamma) S_{t-m}$
+   - Forecast: $F_{t+h} = (L_t + h \cdot T_t) \times S_{t+h-m}$
+
+(Where $m$ is the length of the seasonal cycle, e.g., 4 for quarterly, 12 for 
+monthly.)
+
+
+15. Simple Linear Regression with Dummy Variables
+--------------------------------------------------------------------------------
+Answer:
+Regression with dummy variables is an effective way to model both trend and 
+seasonality within a single linear equation.
+
+How Dummy Variables Work:
+- For a categorical seasonal pattern with $m$ periods (e.g., $m = 4$ quarters), 
+  we create $(m - 1)$ binary dummy variables (taking values 0 or 1).
+- One period is left out as the reference/base category to avoid the "dummy 
+  variable trap" (perfect multicollinearity).
+
+Model Equation (Example for Quarterly Data):
+$Y_t = a + b(t) + c_1 D_1 + c_2 D_2 + c_3 D_3 + \epsilon_t$
+
+Where:
+- $t$ captures the linear trend.
+- $D_1 = 1$ if Q1 (else 0), $D_2 = 1$ if Q2 (else 0), $D_3 = 1$ if Q3 (else 0).
+- Q4 is the base category ($D_1 = D_2 = D_3 = 0$).
+- Coefficients $c_1, c_2, c_3$ measure the average difference in $Y$ for each 
+  quarter relative to Q4.
+
+
+--------------------------------------------------------------------------------
+UNIT 5: AUTOREGRESSIVE MOVING AVERAGE (ARMA/ARIMA) METHODS
+--------------------------------------------------------------------------------
+
+16. Partial Autocorrelation Function (PACF)
+--------------------------------------------------------------------------------
+Answer:
+The Partial Autocorrelation Function (PACF) measures the direct linear 
+correlation between a time series observation ($Y_t$) and a lagged observation 
+($Y_{t-k}$), after removing (controlling for) the linear influence of all 
+intervening lags ($Y_{t-1}, Y_{t-2}, \dots, Y_{t-k+1}$).
+
+Difference from ACF:
+- ACF captures both direct and indirect correlations between $Y_t$ and $Y_{t-k}$.
+- PACF isolates strictly the direct relationship at lag $k$.
+
+Role in Model Identification:
+- PACF is primarily used to determine the order ($p$) of an Autoregressive 
+  (AR) model.
+- In an AR($p$) process, the PACF cuts off sharply to zero after lag $p$, while 
+  the ACF decays gradually.
+
+
+17. AR, MA, ARMA, and ARIMA Models
+--------------------------------------------------------------------------------
+Answer:
+These models represent the Box-Jenkins methodology for time series forecasting:
+
+1. Autoregressive Model - AR($p$):
+   - Predicts the current value using a linear combination of its own $p$ past 
+     values.
+   - Equation: $Y_t = c + \phi_1 Y_{t-1} + \dots + \phi_p Y_{t-p} + \epsilon_t$
+
+2. Moving Average Model - MA($q$):
+   - Predicts the current value using a linear combination of $q$ past forecast 
+     errors (white noise shocks).
+   - Equation: $Y_t = \mu + \epsilon_t + \theta_1 \epsilon_{t-1} + \dots + \theta_q \epsilon_{t-q}$
+
+3. ARMA($p, q$) Model:
+   - Combines both AR($p$) and MA($q$) terms to model complex stationary time 
+     series parsimoniously. Requires the series to be stationary.
+
+4. ARIMA($p, d, q$) Model:
+   - Stands for Autoregressive Integrated Moving Average.
+   - Used for non-stationary data by applying differencing ($d$ times) to make 
+     the series stationary before fitting AR($p$) and MA($q$).
+   - $p$ = AR order, $d$ = degree of differencing, $q$ = MA order.
+
+
+18. Model Selection Criteria: AIC and BIC
+--------------------------------------------------------------------------------
+Answer:
+When comparing multiple candidate ARIMA models, adding more parameters always 
+improves in-sample fit but risks overfitting. Akaike Information Criterion (AIC) 
+and Bayesian Information Criterion (BIC) balance goodness-of-fit against model 
+complexity.
+
+1. Akaike Information Criterion (AIC):
+   - Formula: $AIC = 2k - 2\ln(L)$
+   - Where $k$ is the number of estimated parameters and $L$ is the maximum 
+     likelihood of the model.
+
+2. Bayesian Information Criterion (BIC):
+   - Formula: $BIC = k \ln(n) - 2\ln(L)$
+   - Where $n$ is the sample size.
+
+Comparison & Rule of Thumb:
+- For both AIC and BIC, a **lower value indicates a better model**.
+- BIC imposes a harsher penalty for adding extra parameters than AIC (since 
+  $\ln(n) > 2$ for $n \ge 8$). Therefore, BIC tends to select simpler, more 
+  parsimonious models, while AIC often favors slightly more complex models 
+  aimed at minimizing prediction error.
