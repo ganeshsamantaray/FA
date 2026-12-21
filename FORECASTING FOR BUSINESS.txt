@@ -383,12 +383,22 @@ Trend ($T_t$), and Seasonality ($S_t$)—with three smoothing constants:
 $\alpha$, $\beta$, and $\gamma$.
 
 1. Holt-Winters Additive Method (constant seasonal swings):
+
+Lt = alpha*(current consumption- corres month. Prev. seasonality) + (1- alpha)*(prev level + prev. trend)							
+Tt = beta * (current level - prev level) + (1-beta) * prev trend							
+St = gamma * (current consumption-current level) + (1-gamma)* corres month prev seasonality							
+
    - Level: $L_t = \alpha (Y_t - S_{t-m}) + (1 - \alpha)(L_{t-1} + T_{t-1})$
    - Trend: $T_t = \beta (L_t - L_{t-1}) + (1 - \beta) T_{t-1}$
    - Seasonality: $S_t = \gamma (Y_t - L_t) + (1 - \gamma) S_{t-m}$
    - Forecast: $F_{t+h} = L_t + h \cdot T_t + S_{t+h-m}$
 
 2. Holt-Winters Multiplicative Method (proportional seasonal swings):
+
+Lt = alpha * (current consumption / corres month prev. seasonality) + (1 - alpha) * (prev level + prev. trend)
+Tt = beta * (current level - prev level) + (1 - beta) * prev trend
+St = gamma * (current consumption / current level) + (1 - gamma) * corres month prev. seasonality
+
    - Level: $L_t = \alpha \left(\frac{Y_t}{S_{t-m}}\right) + (1 - \alpha)(L_{t-1} + T_{t-1})$
    - Trend: $T_t = \beta (L_t - L_{t-1}) + (1 - \beta) T_{t-1}$
    - Seasonality: $S_t = \gamma \left(\frac{Y_t}{L_t}\right) + (1 - \gamma) S_{t-m}$
