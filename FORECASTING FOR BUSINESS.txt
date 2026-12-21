@@ -449,25 +449,87 @@ Role in Model Identification:
 Answer:
 These models represent the Box-Jenkins methodology for time series forecasting:
 
-1. Autoregressive Model - AR($p$):
-   - Predicts the current value using a linear combination of its own $p$ past 
-     values.
-   - Equation: $Y_t = c + \phi_1 Y_{t-1} + \dots + \phi_p Y_{t-p} + \epsilon_t$
-
-2. Moving Average Model - MA($q$):
-   - Predicts the current value using a linear combination of $q$ past forecast 
-     errors (white noise shocks).
-   - Equation: $Y_t = \mu + \epsilon_t + \theta_1 \epsilon_{t-1} + \dots + \theta_q \epsilon_{t-q}$
-
-3. ARMA($p, q$) Model:
-   - Combines both AR($p$) and MA($q$) terms to model complex stationary time 
-     series parsimoniously. Requires the series to be stationary.
-
-4. ARIMA($p, d, q$) Model:
-   - Stands for Autoregressive Integrated Moving Average.
-   - Used for non-stationary data by applying differencing ($d$ times) to make 
-     the series stationary before fitting AR($p$) and MA($q$).
-   - $p$ = AR order, $d$ = degree of differencing, $q$ = MA order.
+i. Box-Jenkins Auto-Regressive Models 
+The Box-Jenkins methodology is a systematic approach to time series forecasting that involves identifying the 
+appropriate model to describe the time series data, estimating the model parameters, diagnosing the model, and using 
+it for forecasting. 
+• Situation Where Auto-Regressive Models Should Be Used: 
+o Auto-regressive models (AR) are appropriate when a time series is correlated over time and the 
+current value of the series depends linearly on its previous values. 
+o AR models are best suited for time series where each value is influenced by its immediate past values 
+(lagged values). 
+o These models are commonly used when the time series shows persistence (e.g., stock prices, economic 
+indicators) and when the correlation between successive observations is significant. 
+ii. Types of Models 
+1. Auto-Regressive Models (AR): 
+o In Auto-Regressive (AR) models, the value of the current observation is modeled as a linear function of 
+its previous observations (lags). 
+o AR(p) model: The model considers the past p observations, where ppp is the order of the model. 
+Xt=ϕ1Xt−1+ϕ2Xt−2+⋯+ϕpXt−p+ϵtX_t = \phi_1 X_{t-1} + \phi_2 X_{t-2} + \cdots + \phi_p X_{t-p} + 
+\epsilon_tXt=ϕ1Xt−1+ϕ2Xt−2+⋯+ϕpXt−p+ϵt Where: 
+▪ XtX_tXt is the value of the time series at time t. 
+▪ ϕ1,ϕ2,…,ϕp\phi_1, \phi_2, \ldots, \phi_pϕ1,ϕ2,…,ϕp are the parameters of the model. 
+▪ ϵt\epsilon_tϵt is the error term (white noise). 
+o When to Use: AR models are suitable when there is a clear lag structure, and the past values 
+significantly influence the present value. 
+2. Moving Average Models (MA): 
+o In Moving Average (MA) models, the current observation is modeled as a linear function of past 
+forecast errors (residuals or noise). 
+o MA(q) model: The model uses the past q error terms. Xt=μ+θ1ϵt−1+θ2ϵt−2+⋯+θqϵt−q+ϵtX_t = \mu + 
+\theta_1 \epsilon_{t-1} + \theta_2 \epsilon_{t-2} + \cdots + \theta_q \epsilon_{t-q} + \epsilon_tXt=μ+θ1
+ϵt−1+θ2ϵt−2+⋯+θqϵt−q+ϵt Where: 
+▪ ϵt\epsilon_tϵt is the white noise (error term). 
+▪ θ1,θ2,…,θq\theta_1, \theta_2, \ldots, \theta_qθ1,θ2,…,θq are the parameters of the model. 
+▪ μ\muμ is the mean of the series. 
+o When to Use: MA models are useful when the time series shows short-term shocks and errors that do 
+not follow a regular pattern. 
+3. Auto-Regressive Moving Average Models (ARMA): 
+o The ARMA model combines both AR and MA components, making it useful for series with both 
+autocorrelation and error correlation. 
+o ARMA(p,q) model: Xt=ϕ1Xt−1+⋯+ϕpXt−p+θ1ϵt−1+⋯+θqϵt−q+ϵtX_t = \phi_1 X_{t-1} + \cdots + \phi_p 
+X_{t-p} + \theta_1 \epsilon_{t-1} + \cdots + \theta_q \epsilon_{t-q} + \epsilon_tXt=ϕ1Xt−1+⋯+ϕpXt−p
++θ1ϵt−1+⋯+θqϵt−q+ϵt 
+o When to Use: ARMA models are ideal when the time series exhibits both autoregressive behavior and 
+moving average characteristics. 
+4. Auto-Regressive Integrated Moving Average Models (ARIMA): 
+o ARIMA(p,d,q) models are used when the time series is non-stationary. The “integrated” component 
+(denoted by ddd) is used to make the series stationary by differencing it. 
+o ARIMA(p,d,q) is defined as: (1−ϕ1B−ϕ2B2−⋯−ϕpBp)(1−B)dXt=(1+θ1B+θ2B2+⋯+θqBq)ϵt(1 - \phi_1 B - 
+\phi_2 B^2 - \cdots - \phi_p B^p)(1 - B)^d X_t = (1 + \theta_1 B + \theta_2 B^2 + \cdots + \theta_q B^q) 
+\epsilon_t(1−ϕ1B−ϕ2B2−⋯−ϕpBp)(1−B)dXt=(1+θ1B+θ2B2+⋯+θqBq)ϵt Where BBB is the backward 
+shift operator, ϕ\phiϕ represents the autoregressive coefficients, and θ\thetaθ represents the moving 
+average coefficients. 
+o When to Use: ARIMA models are suitable for data with trend and seasonality. If the series shows trend, 
+differencing is applied to make the series stationary before using ARMA components. 
+5. Auto-Regressive Integrated Moving Average with Exogenous Variables (ARIMAX): 
+o This is an extension of the ARIMA model where external variables (exogenous factors) are included in 
+the model to explain the variability in the time series. 
+o When to Use: ARIMAX models are helpful when external factors (such as marketing spend, economic 
+factors) are thought to influence the series. 
+iii. Use of Auto Correlation Function (ACF) and Partial Auto Correlation Function (PACF) to Select the Model 
+To select the appropriate model, we use two essential tools in time series analysis: Auto-Correlation Function (ACF) and 
+Partial Auto-Correlation Function (PACF). 
+• Auto-Correlation Function (ACF): 
+o The ACF is a plot of correlations between the current value and past values (lags). It helps identify if 
+past values are correlated with future values. 
+o The ACF is useful for identifying the order of MA models. In MA models, the ACF cuts off after a certain 
+lag, indicating the number of past error terms to include. 
+• Partial Auto-Correlation Function (PACF): 
+o The PACF shows the partial correlation between the current value and past values, accounting for the 
+correlations of intermediate lags. 
+o The PACF helps identify the order of AR models. For AR models, the PACF cuts off after a certain lag, 
+indicating the number of past observations to include. 
+• Model Selection: 
+o AR models: Look for the point where the PACF cuts off. 
+o MA models: Look for the point where the ACF cuts off. 
+o ARMA models: Both ACF and PACF decay gradually. 
+o ARIMA models: When the data is non-stationary, differencing is applied and then ACF and PACF are 
+used to identify the order of AR and MA components. 
+Conclusion: 
+The Box-Jenkins methodology offers a robust set of tools for forecasting correlated time series data. By combining AR, 
+MA, and ARMA models, and using ACF and PACF for model selection, it allows analysts to forecast with high accuracy. 
+Choosing the right model involves a thorough examination of the data and an understanding of its inherent patterns, 
+which can then guide the selection of the appropriate modeling technique. 
 
 
 18. Model Selection Criteria: AIC and BIC
@@ -492,4 +554,51 @@ Comparison & Rule of Thumb:
 - BIC imposes a harsher penalty for adding extra parameters than AIC (since 
   $\ln(n) > 2$ for $n \ge 8$). Therefore, BIC tends to select simpler, more 
   parsimonious models, while AIC often favors slightly more complex models 
-  aimed at minimizing prediction error.
+  aimed at minimizing prediction error
+
+
+2. Checking Goodness of Fit Using AIC and BIC 
+After selecting a model, it is important to evaluate its performance. This is done using model selection criteria like 
+Akaike Information Criterion (AIC) and Bayesian Information Criterion (BIC), which help determine how well the model 
+fits the data while accounting for model complexity. 
+a. Akaike Information Criterion (AIC) 
+• The Akaike Information Criterion (AIC) is a measure of the quality of a statistical model, with a penalty for the 
+number of parameters in the model. It is used to balance model fit and complexity, ensuring that overfitting 
+does not occur. 
+• Formula: 
+AIC=2k−2ln⁡(L)\text{AIC} = 2k - 2\ln(L)AIC=2k−2ln(L) 
+Where: 
+o kkk is the number of estimated parameters in the model. 
+o LLL is the likelihood of the model given the data. 
+• Interpretation: 
+o Lower values of AIC indicate a better model fit. When comparing different models, the model with the 
+lowest AIC is preferred. 
+• Usage: 
+o AIC is widely used when comparing different models. It considers both the goodness of fit and the 
+complexity of the model, favoring simpler models when possible. 
+b. Bayesian Information Criterion (BIC) 
+• The Bayesian Information Criterion (BIC) is similar to AIC but introduces a stronger penalty for models with 
+more parameters, especially when the sample size is large. BIC is also known as the Schwarz Information 
+Criterion (SIC). 
+• Formula: 
+BIC=ln⁡(n)k−2ln⁡(L)\text{BIC} = \ln(n)k - 2\ln(L)BIC=ln(n)k−2ln(L) 
+Where: 
+o nnn is the number of observations. 
+o kkk is the number of estimated parameters in the model. 
+o LLL is the likelihood of the model given the data. 
+• Interpretation: 
+o Like AIC, lower values of BIC indicate a better model. However, BIC penalizes complexity more strongly 
+than AIC, particularly for large datasets. 
+• Usage: 
+o BIC is typically used when you want to prioritize a simpler model over a more complex one, especially 
+with large sample sizes. 
+Key Differences between AIC and BIC: 
+• Penalization for Complexity: BIC applies a stronger penalty for model complexity (number of parameters) than 
+AIC, making it more likely to favor simpler models when the dataset is large. 
+• Use Case: AIC is generally preferred when the primary goal is prediction accuracy, and BIC is preferred when the 
+goal is model selection and parsimony (simplicity). 
+Summary: 
+The Box-Jenkins methodology provides a comprehensive approach to building time series models, particularly AR and 
+ARMA models. The steps for using these models include model identification, estimation, diagnostic checking, and 
+forecasting. The goodness of fit of the models can be assessed using criteria like AIC and BIC, with AIC favoring better fit 
+while considering model complexity and BIC applying a stronger penalty for complexity, especially in large datasets.
